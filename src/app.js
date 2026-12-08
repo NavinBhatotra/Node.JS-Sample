@@ -5,6 +5,7 @@ import cors from "cors";
 import { corsOptions } from "./constants/cors.js";
 import authMiddleware from "./middleware/authMiddleware.js";
 import rateLimiter from "./middleware/rateLimiter.js";
+import loggerMiddleware from "./middleware/loggerMiddleware.js";
 
 // Create an instance of the Express application
 const app = express();
@@ -12,6 +13,8 @@ const app = express();
 //Middleware
 app.use(cors(corsOptions));
 app.use(express.json());
+app.use(loggerMiddleware); // Add the logger middleware to log requests
+
 
 // Apply rate limiting to API routes
 app.use("/api", rateLimiter);
