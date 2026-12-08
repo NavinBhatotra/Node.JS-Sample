@@ -1,4 +1,4 @@
-import { login } from "../services/login.services.js";
+import { login, logout } from "../services/login.services.js";
 
 const loginController = async (req, res) => {
     try {
@@ -29,4 +29,21 @@ const loginController = async (req, res) => {
     }
 }
 
-export { loginController };
+const logoutController = async (req, res) => {
+    try {
+        const userId = req.user.id; // Assuming you have user ID in the request object after authentication
+        await logout(userId);
+        res.json({
+            success: true,
+            message: "Logout successful"
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message,
+            error: "Internal Server Error"
+        });
+    }
+}
+
+export { loginController, logoutController };

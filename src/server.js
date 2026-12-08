@@ -5,6 +5,10 @@ import { envSetup } from "./utils/helper.js";
 
 const startServer = async () => {
     try {
+
+        // Setup environment variables
+        envSetup();
+
         await connectDB(); // Ensure the database is connected before starting the server
         await connectRedis(); // Ensure Redis is connected before starting the server
 
@@ -12,10 +16,7 @@ const startServer = async () => {
 
         const { default: app } = await import("./app.js"); // Import app only after Redis connects
 
-        // Setup environment variables
-        envSetup();
-
-        app.listen(PORT, () => {
+        const server = app.listen(PORT, () => {
             console.log(`Server is running on port ${PORT}`);
         })
 

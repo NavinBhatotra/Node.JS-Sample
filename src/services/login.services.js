@@ -1,5 +1,7 @@
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
+import { JWT_TOKEN_EXPIRATION, TOKEN_EXPIRATION_TIME } from "../constants/time.js";
+import { deleteObject, getObject, setObject } from "../utils/helper.js";
 
 const login = async (email, password) => {
     try {
@@ -14,12 +16,28 @@ const login = async (email, password) => {
         }
 
         //Generate a JWT token
-        const token = jwt.sign({ id: user._id, role: user.role, firstName: user.firstName, lastName: user.lastName }, process.env.JWT_SECRET, { expiresIn: "1h" });
-        return token;
+        const getToken = await getObject(`user:${user._id}`)
+        if (getToken !== null) {
+            return getToken.token; // Return the existing token if it exists in Redis
+        } else {
+            const token = jwt.sign({ id: user._id, role: user.role, firstName: user.firstName, lastName: user.lastName }, process.env.JWT_SECRET, { expiresIn: JWT_TOKEN_EXPIRATION });
+            await setObject(`user:${user._id}`, { token, user }, TOKEN_EXPIRATION_TIME); // Store the token and user data in Redis with a 1-hour expiration
+            return token;
+        }
     } catch (error) {
         console.error("Error during login:", error);
         throw new Error("Failed to login");
     }
 }
 
-export { login };
+const logout = async (userId) => {
+    try {
+        const result = await deleteObject(`user:${userId}`);
+        return result;
+    } catch (error) {
+        console.error("Error during logout:", error);
+        throw new Error("Failed to logout");
+    }
+}
+
+export { login, logout };

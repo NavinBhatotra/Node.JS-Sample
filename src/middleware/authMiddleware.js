@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
+import { getObject } from "../utils/helper.js";
 
-const authMiddleware = (req, res, next) => {
+const authMiddleware = async (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -14,6 +15,16 @@ const authMiddleware = (req, res, next) => {
 
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        // Check if the token exists in Redis
+        const getTokenRedis = await getObject(`user:${decoded.id}`)
+        if (!getTokenRedis) {
+            return res.status(401).json({
+                success: false,
+                message: "Token has been invalidated or does not exist",
+            });
+        }
+
         req.user = decoded;
         next();
     } catch (error) {

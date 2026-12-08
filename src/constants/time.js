@@ -1,0 +1,4 @@
+const TOKEN_EXPIRATION_TIME = 60 * 60; // 1 hour in seconds
+const JWT_TOKEN_EXPIRATION= "1h";
+
+export { TOKEN_EXPIRATION_TIME, JWT_TOKEN_EXPIRATION };
