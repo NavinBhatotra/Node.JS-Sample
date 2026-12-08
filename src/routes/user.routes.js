@@ -4,8 +4,8 @@ import authorizeRoles from '../middleware/roleMiddleware.js';
 
 const router = Router();
 
-router.get("/:id", getUserController);
-router.delete("/:id", deleteUserController);
+router.get("/", getUserController);
+router.delete("/", deleteUserController);
 router.post("/createUser", authorizeRoles("admin"), createUserController);
 
 export default router;

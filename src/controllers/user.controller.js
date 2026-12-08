@@ -2,14 +2,14 @@ import { createUser, deleteUser, getUser } from "../services/user.services.js";
 
 const getUserController = async (req, res) => {
 
-    if (!req.params.id) {
+    if (!req.user.id) {
         return res.status(400).json({
             success: false,
             message: "User ID is required",
         })
     }
 
-    const user = await getUser(req.params.id);
+    const user = await getUser(req.user.id);
 
     if (!user) {
         return res.status(404).json({
@@ -57,7 +57,7 @@ const createUserController = async (req, res) => {
 }
 
 const deleteUserController = async (req, res) => {
-    if (!req.params.id) {
+    if (!req.user.id) {
         return res.status(400).json({
             success: false,
             message: "User ID is required",
@@ -65,7 +65,7 @@ const deleteUserController = async (req, res) => {
     }
 
     // Call the service to delete the user
-    const deletedUser = await deleteUser(req.params.id);
+    const deletedUser = await deleteUser(req.user.id);
 
     if (!deletedUser) {
         return res.status(404).json({
