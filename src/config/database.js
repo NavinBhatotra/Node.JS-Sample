@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import logger from "../utils/logger.js";
 
 const connectDB = async () => {
     try {
@@ -18,7 +19,7 @@ const connectDB = async () => {
             autoIndex: process.env.NODE_ENV !== "production"
         });
 
-        console.log("MongoDB connected successfully");
+        logger.info("MongoDB connected successfully");
 
     } catch (error) {
         throw new Error(`Error connecting to the database: ${error.message}`);
@@ -26,12 +27,15 @@ const connectDB = async () => {
 }
 
 mongoose.connection.on("error", (err) => {
-    console.error(`MongoDB connection error: ${err}`);
+    logger.error({
+        err: new Error("MongoDB connection error"),
+        operation: "MongoDB Initialization",
+    })
     process.exit(1);
 });
 
 mongoose.connection.on("disconnected", () => {
-    console.warn("MongoDB disconnected. Attempting to reconnect...");
+    logger.warn("MongoDB disconnected. Attempting to reconnect...");
 });
 
 export { connectDB };

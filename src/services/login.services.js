@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
 import { JWT_TOKEN_EXPIRATION, TOKEN_EXPIRATION_TIME } from "../constants/time.js";
 import { deleteObject, getObject, setObject } from "../utils/helper.js";
+import logger from "../utils/logger.js";
 
 const login = async (email, password) => {
     try {
@@ -25,7 +26,10 @@ const login = async (email, password) => {
             return token;
         }
     } catch (error) {
-        console.error("Error during login:", error);
+        logger.error({
+            err: new Error("Error during login"),
+            operation: "User Login",
+        })
         throw new Error("Failed to login");
     }
 }
@@ -35,7 +39,10 @@ const logout = async (userId) => {
         const result = await deleteObject(`user:${userId}`);
         return result;
     } catch (error) {
-        console.error("Error during logout:", error);
+        logger.error({
+            err: new Error("Error during logout"),
+            operation: "User Logout",
+        })
         throw new Error("Failed to logout");
     }
 }

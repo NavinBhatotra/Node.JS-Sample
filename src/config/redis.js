@@ -1,11 +1,15 @@
 import { createClient } from 'redis';
+import logger from '../utils/logger.js';
 
 const redisClient = createClient({
     url: process.env.REDIS_URL
 });
 
 redisClient.on("error", (error) => {
-    console.error("Redis connection error:", error);
+    logger.error({
+        err: new Error("Redis connection error"),
+        operation: "Redis Error",
+    })
 });
 
 const connectRedis = async () => {
@@ -13,9 +17,12 @@ const connectRedis = async () => {
         if (!redisClient.isOpen) {
             await redisClient.connect();
         }
-        console.log("Connected to Redis");
+        logger.info("Connected to Redis");
     } catch (error) {
-        console.error("Error connecting to Redis:", error);
+        logger.error({
+            err: new Error("Redis connection error"),
+            operation: "Redis connection",
+        })
     }
 }
 

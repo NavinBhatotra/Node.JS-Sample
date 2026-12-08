@@ -2,6 +2,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { fileURLToPath } from "node:url";
 import { redisClient } from '../config/redis.js';
+import logger from './logger.js';
 
 const envSetup = () => {
     const __filename = fileURLToPath(import.meta.url);
@@ -24,7 +25,7 @@ const envSetup = () => {
         );
     }
 
-    console.log(`Environment loaded: ${env}`);
+    logger.info(`Environment loaded: ${env}`);
 
     return process.env;
 };

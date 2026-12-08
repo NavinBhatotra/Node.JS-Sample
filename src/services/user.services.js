@@ -1,11 +1,15 @@
 import User from "../models/user.model.js";
+import logger from "../utils/logger.js";
 
 //Get the user by ID
 const getUser = async (id) => {
     try {
         return await User.findOne({ _id: id, isActive: true });
     } catch (error) {
-        console.error("Error fetching user:", error);
+        logger.error({
+            err: new Error("Error fetching user"),
+            operation: "Get User",
+        })
         return null;
     }
 }
@@ -16,7 +20,10 @@ const createUser = async (userData) => {
         const newUser = await User.create(userData);
         return newUser;
     } catch (error) {
-        console.error("Error creating user:", error);
+        logger.error({
+            err: new Error("Error creating user"),
+            operation: "Create User",
+        })
         return null;
     }
 }
@@ -27,7 +34,10 @@ const updateUser = async (id, userData) => {
         const updatedUser = await User.findByIdAndUpdate(id, userData, { new: true });
         return updatedUser;
     } catch (error) {
-        console.error("Error updating user:", error);
+        logger.error({
+            err: new Error("Error updating user"),
+            operation: "Update User",
+        })
         return null;
     }
 }
@@ -37,7 +47,10 @@ const deleteUser = async (id) => {
     try {
         return await User.findByIdAndUpdate(id, { isActive: false }, { new: true });
     } catch (error) {
-        console.error("Error deleting user:", error);
+        logger.error({
+            err: new Error("Error deleting user"),
+            operation: "Delete User",
+        })
         return null;
     }
 }
