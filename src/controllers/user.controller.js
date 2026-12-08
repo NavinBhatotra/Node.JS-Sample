@@ -26,16 +26,16 @@ const getUserController = async (req, res) => {
 }
 
 const createUserController = async (req, res) => {
-    const { firstName, lastName, email, age, role } = req.body;
+    const { firstName, lastName, email, age, role, password } = req.body;
 
-    if (!firstName || !lastName || !email || !age) {
+    if (!firstName || !lastName || !email || !age || !password) {
         return res.status(400).json({
             success: false,
             message: "Missing required fields",
         });
     }
 
-    const userData = { firstName, lastName, email, age };
+    const userData = { firstName, lastName, email, age, password };
     if (role) {
         userData.role = role;
     }
