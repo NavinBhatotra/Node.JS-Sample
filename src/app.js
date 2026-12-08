@@ -3,8 +3,8 @@ import userRoutes from "./routes/user.routes.js";
 import loginRoutes from "./routes/login.routes.js";
 import cors from "cors";
 import { corsOptions } from "./constants/cors.js";
-import { envSetup, startServer } from "./utils/helper.js";
 import authMiddleware from "./middleware/authMiddleware.js";
+import rateLimiter from "./middleware/rateLimiter.js";
 
 // Create an instance of the Express application
 const app = express();
@@ -13,12 +13,11 @@ const app = express();
 app.use(cors(corsOptions));
 app.use(express.json());
 
+// Apply rate limiting to API routes
+app.use("/api", rateLimiter);
+
 //Routes
 app.use("/api", loginRoutes);
 app.use("/api/users", authMiddleware, userRoutes);
 
-// Setup environment variables
-envSetup();
-
-// Start the server
-startServer(app);
+export default app;
