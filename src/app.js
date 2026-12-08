@@ -6,9 +6,13 @@ import { corsOptions } from "./constants/cors.js";
 import authMiddleware from "./middleware/authMiddleware.js";
 import rateLimiter from "./middleware/rateLimiter.js";
 import loggerMiddleware from "./middleware/loggerMiddleware.js";
+import helmet from "helmet";
 
 // Create an instance of the Express application
 const app = express();
+
+// Security middleware
+app.use(helmet());
 
 //Middleware
 app.use(cors(corsOptions));
